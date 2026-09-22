@@ -25,6 +25,7 @@ function toSummary(card: Card): CardSummary {
     status: card.status,
     businessName: card.businessName,
     googleReviewUrl: card.googleReviewUrl,
+    activationToken: card.activationToken,
     createdAt: card.createdAt,
     qrCreatedAt: card.qrCreatedAt,
   };
@@ -42,7 +43,7 @@ async function resolveRedirect(code: string): Promise<CardRedirectResult> {
   }
 
   if (card.status !== "active" || !card.googleReviewUrl) {
-    return { kind: "inactive" };
+    return { kind: "needs_activation" };
   }
 
   return { kind: "ready", reviewUrl: card.googleReviewUrl };
@@ -84,12 +85,25 @@ async function getCard(id: string): Promise<CardSummary | null> {
 }
 
 async function updateCard(input: UpdateCardInput): Promise<"updated" | "not_found"> {
-  const card = await cardRepository.updateDetails(input.id, {
+  const existing = await cardRepository.findById(input.id);
+
+  if (!existing) {
+    return "not_found";
+  }
+
+  await cardRepository.updateDetails(input.id, {
     businessName: input.businessName,
     googleReviewUrl: input.googleReviewUrl,
   });
 
-  return card ? "updated" : "not_found";
+  // A saved destination is what makes a card live, so an admin can activate a
+  // card without waiting for the business to run the token flow. Cards the admin
+  // switched off stay off.
+  if (existing.status === "inactive") {
+    await cardRepository.setStatus(input.id, "active");
+  }
+
+  return "updated";
 }
 
 async function setCardStatus(input: UpdateCardStatusInput): Promise<"updated" | "not_found"> {

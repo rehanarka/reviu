@@ -12,7 +12,13 @@ const ERROR_MESSAGES: Record<Exclude<ActivateCardError["type"], "validation">, s
   already_active: "This card has already been activated.",
 };
 
-export function ActivateCardForm({ action }: { action: ActivateCardAction }) {
+export function ActivateCardForm({
+  action,
+  defaultCardCode,
+}: {
+  action: ActivateCardAction;
+  defaultCardCode?: string;
+}) {
   const [state, formAction, isPending] = useActionState(action, null);
 
   if (state?.ok) {
@@ -36,6 +42,7 @@ export function ActivateCardForm({ action }: { action: ActivateCardAction }) {
         name="cardCode"
         label="Card code"
         placeholder="CARD-000001"
+        defaultValue={defaultCardCode}
         error={fieldErrors?.cardCode?.[0]}
       />
       <TextField

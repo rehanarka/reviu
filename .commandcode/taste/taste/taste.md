@@ -9,3 +9,5 @@
 - Preferred stack for new projects: Next.js App Router with TypeScript and Tailwind CSS, deployed on Vercel, Neon PostgreSQL as the database, and Drizzle as the ORM. Confidence: 0.85
 - Communicates in Indonesian (Bahasa Indonesia) — expects a technical product brief style with detailed architecture and flow descriptions. Confidence: 0.8
 - Wants marketing/landing pages to be as creative as possible and explicitly not look like generic "AI slop" (avoids the templated SaaS hero + identical feature-card look). Confidence: 0.75
+- Expects flows to avoid dead ends: when something is missing (e.g. a destination not set), the user should be pointed to the actionable next step rather than shown a passive notice, and the relevant input should be pre-filled. Confidence: 0.65
+- Prefers features to be completable by the operator/admin alone — the admin should not have to rely on another party (end user, business) to finish a setup step. Confidence: 0.6

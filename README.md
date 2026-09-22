@@ -6,7 +6,8 @@ they point to a short link on this domain: `https://<domain>/c/CARD-000001`.
 
 When the link is opened, the backend looks the card up by code, checks that it is active and has a
 review URL, then redirects the customer to the business's Google review page. Because the
-destination lives in the database, it can be changed at any time without reprinting the card.
+destination lives in the database, it can be changed at any time without reprinting the card. If a
+card has no destination yet, the visitor is sent to the activation form instead of a dead end.
 
 ## Tech stack
 
@@ -20,11 +21,11 @@ destination lives in the database, it can be changed at any time without reprint
 | Route                    | Who       | What it does                                                        |
 | ------------------------ | --------- | ------------------------------------------------------------------- |
 | `/`                      | Public    | Landing page                                                        |
-| `/c/[code]`              | Customer  | Resolves the card and redirects to its Google review URL             |
-| `/activate`              | Business  | Claims a card with its code, token, and destination                  |
+| `/c/[code]`              | Customer  | Redirects to the destination, or to `/activate` when none is set      |
+| `/activate`              | Business  | Claims a card with its code, token, and destination (`?code=` pre-fill) |
 | `/login`                 | Admin     | Password sign in                                                    |
 | `/dashboard`             | Admin     | Lists cards, filters them, generates new cards                       |
-| `/dashboard/cards/[id]`  | Admin     | Edits a destination, disables/enables, creates and downloads the QR  |
+| `/dashboard/cards/[id]`  | Admin     | Destination, activation credentials, disable/enable, QR              |
 | `/api/cards/[id]/qr`     | Admin     | Returns the card QR as a PNG (session protected)                     |
 
 ## Project structure
@@ -53,7 +54,9 @@ Request flow: `app route → controller → service → repository → database`
 
 `QR / NFC → /c/[code] → controller → service → repository → database → Google review URL → redirect`
 
-An inactive card shows a "not set up yet" notice; a disabled card shows a "no longer in use" notice.
+- Destination set → 307 redirect to the Google review URL.
+- No destination yet → redirect to `/activate?code=...` with the code already filled in.
+- Card disabled → a "no longer in use" notice. Unknown code → 404.
 
 **Activation (business)**
 
@@ -62,6 +65,9 @@ An inactive card shows a "not set up yet" notice; a disabled card shows a "no lo
 **Admin**
 
 `/login → signed session cookie → /dashboard → controller → service → repository → database`
+
+Saving a destination on an inactive card activates it immediately, so the admin never has to wait
+for the business to run the activation flow.
 
 ## Getting started
 
@@ -152,10 +158,25 @@ A single `cards` table holds one row per physical card:
 | `created_at`        | timestamptz |                                                   |
 | `updated_at`        | timestamptz |                                                   |
 
-The dashboard never receives `activation_token`: the service maps rows to a `CardSummary` DTO.
+The dashboard does read `activation_token`, because the admin is the one who hands it to the
+business. It sits behind the admin session, and the service maps rows to a `CardSummary` DTO.
 
 If the product grows, business data can move into a separate `businesses` table with a one-to-many
 relationship to `cards`. Only the repository and service would change.
+
+## Activation credentials
+
+`activation_token` is generated when a card row is created, either by `npm run db:seed` or the
+dashboard's "Generate cards". `generateActivationToken()` in `src/lib/card-code.ts` draws 12 random
+characters from an alphabet with no ambiguous pairs (no `0/O`, no `1/I/L`), so it can be read from a
+printed card without mistakes.
+
+It used to be stored but never displayed anywhere, which made self-service activation impossible.
+It now appears on `/dashboard/cards/[id]` under "Hand this to the business", with a copy button.
+Two ways to activate a card:
+
+1. The business enters the code and token at `/activate`.
+2. The admin saves a business name and destination, which activates the card directly.
 
 ## QR codes
 

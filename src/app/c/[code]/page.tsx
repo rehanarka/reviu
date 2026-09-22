@@ -11,20 +11,18 @@ export default async function CardRedirectPage(props: PageProps<"/c/[code]">) {
     notFound();
   }
 
-  if (result.kind === "inactive") {
-    return (
-      <Notice eyebrow="Not set up" title="This card isn't active yet">
-        Ask the business that gave you this card to finish setting it up.
-      </Notice>
-    );
-  }
-
   if (result.kind === "disabled") {
     return (
       <Notice eyebrow="Turned off" title="This card is no longer in use">
         The business has switched this card off. Nothing to see here.
       </Notice>
     );
+  }
+
+  // No destination yet: send the visitor to the activation form with the code
+  // already filled in, instead of showing a dead end.
+  if (result.kind === "needs_activation") {
+    redirect(`/activate?code=${encodeURIComponent(code)}`);
   }
 
   redirect(result.reviewUrl);

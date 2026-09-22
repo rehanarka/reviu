@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Button, buttonStyles } from "@/components/button";
 import { CardStatusBadge } from "@/components/card-status-badge";
+import { CopyField } from "@/components/copy-field";
 import { EditCardForm } from "@/components/edit-card-form";
 import { cardController } from "@/controllers/card.controller";
 import { requireAdmin } from "@/lib/auth";
@@ -44,8 +45,8 @@ export default async function CardDetailPage(props: PageProps<"/dashboard/cards/
         <section className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
           <h2 className="font-display text-lg text-ink">Destination</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-            The QR and NFC tag point at this domain. Only the destination below changes what the
-            customer sees.
+            The QR and NFC tag point at this domain. Saving a destination switches the card on
+            straight away, so a scan redirects to that page.
           </p>
           <div className="mt-5">
             <EditCardForm action={updateCardAction} card={card} />
@@ -53,6 +54,18 @@ export default async function CardDetailPage(props: PageProps<"/dashboard/cards/
         </section>
 
         <div className="flex flex-col gap-6">
+          <section className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
+            <h2 className="font-display text-lg text-ink">Hand this to the business</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+              These are printed on the card. The business enters both at /activate to claim it
+              themselves, or you can activate it for them by saving a destination.
+            </p>
+            <div className="mt-2 divide-y divide-line">
+              <CopyField label="Card code" value={card.code} />
+              <CopyField label="Activation token" value={card.activationToken} />
+            </div>
+          </section>
+
           <section className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
             <h2 className="font-display text-lg text-ink">QR code</h2>
 
@@ -100,7 +113,7 @@ export default async function CardDetailPage(props: PageProps<"/dashboard/cards/
                 ? "Live. Every scan redirects to the destination."
                 : card.status === "disabled"
                   ? "Turned off. Scans show a notice instead of redirecting."
-                  : "Waiting for the business to activate it with the code and token."}
+                  : "Not live yet. Save a destination on the left and it switches on."}
             </p>
 
             {card.status === "active" ? (

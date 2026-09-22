@@ -7,25 +7,32 @@ export type CardStatus = (typeof CARD_STATUSES)[number];
 /** Statuses an admin is allowed to toggle between from the dashboard. */
 export const ADMIN_TOGGLE_STATUSES = ["active", "disabled"] as const;
 
-/** Card row shape exposed to the dashboard (the activation token is never exposed). */
+/**
+ * Card row shape exposed to the dashboard. Includes the activation token because
+ * the admin is the one who hands it to the business; only the admin can read it.
+ */
 export type CardSummary = {
   id: string;
   code: string;
   status: CardStatus;
   businessName: string | null;
   googleReviewUrl: string | null;
+  activationToken: string;
   createdAt: Date;
   qrCreatedAt: Date | null;
 };
 
 /**
- * Result of resolving a card code into a destination for the customer flow
- * (`/c/[code]`). The page decides how to react: redirect, render a notice, or 404.
+ * Result of resolving a card code for the customer flow (`/c/[code]`).
+ *
+ * `ready` is the only state that redirects to Google. `needs_activation` means
+ * the card has no destination yet, so the visitor is sent to the activation form
+ * instead of seeing a dead end.
  */
 export type CardRedirectResult =
   | { kind: "not_found" }
-  | { kind: "inactive" }
   | { kind: "disabled" }
+  | { kind: "needs_activation" }
   | { kind: "ready"; reviewUrl: string };
 
 /**
