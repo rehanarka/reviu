@@ -1,0 +1,130 @@
+import type { Card } from "@/db/schema";
+import { formatCardCode, generateActivationToken } from "@/lib/card-code";
+import type {
+  ActivationOutcome,
+  CardRedirectResult,
+  CardStatus,
+  CardSummary,
+} from "@/interfaces/card";
+import { cardRepository } from "@/repositories/card.repository";
+import type {
+  ActivateCardInput,
+  UpdateCardInput,
+  UpdateCardStatusInput,
+} from "@/validators/card";
+
+type CardFilters = {
+  status?: CardStatus;
+  search?: string;
+};
+
+function toSummary(card: Card): CardSummary {
+  return {
+    id: card.id,
+    code: card.code,
+    status: card.status,
+    businessName: card.businessName,
+    googleReviewUrl: card.googleReviewUrl,
+    createdAt: card.createdAt,
+    qrCreatedAt: card.qrCreatedAt,
+  };
+}
+
+async function resolveRedirect(code: string): Promise<CardRedirectResult> {
+  const card = await cardRepository.findByCode(code);
+
+  if (!card) {
+    return { kind: "not_found" };
+  }
+
+  if (card.status === "disabled") {
+    return { kind: "disabled" };
+  }
+
+  if (card.status !== "active" || !card.googleReviewUrl) {
+    return { kind: "inactive" };
+  }
+
+  return { kind: "ready", reviewUrl: card.googleReviewUrl };
+}
+
+async function activate(input: ActivateCardInput): Promise<ActivationOutcome> {
+  const card = await cardRepository.findByCode(input.cardCode);
+
+  if (!card) {
+    return { status: "card_not_found" };
+  }
+
+  if (card.activationToken !== input.activationToken) {
+    return { status: "invalid_token" };
+  }
+
+  if (card.status === "active") {
+    return { status: "already_active" };
+  }
+
+  await cardRepository.markActivated(card.id, {
+    businessName: input.businessName,
+    googleReviewUrl: input.googleReviewUrl,
+  });
+
+  return { status: "activated" };
+}
+
+async function listCards(filters: CardFilters = {}): Promise<CardSummary[]> {
+  const cards = await cardRepository.list(filters);
+
+  return cards.map(toSummary);
+}
+
+async function getCard(id: string): Promise<CardSummary | null> {
+  const card = await cardRepository.findById(id);
+
+  return card ? toSummary(card) : null;
+}
+
+async function updateCard(input: UpdateCardInput): Promise<"updated" | "not_found"> {
+  const card = await cardRepository.updateDetails(input.id, {
+    businessName: input.businessName,
+    googleReviewUrl: input.googleReviewUrl,
+  });
+
+  return card ? "updated" : "not_found";
+}
+
+async function setCardStatus(input: UpdateCardStatusInput): Promise<"updated" | "not_found"> {
+  const card = await cardRepository.setStatus(input.id, input.status);
+
+  return card ? "updated" : "not_found";
+}
+
+async function markQrCreated(id: string): Promise<"created" | "not_found"> {
+  const card = await cardRepository.markQrCreated(id);
+
+  return card ? "created" : "not_found";
+}
+
+/** Creates `count` inactive cards, continuing the existing code sequence. */
+async function generateCards(count: number): Promise<number> {
+  const startSequence = (await cardRepository.findLatestSequence()) + 1;
+
+  const values = Array.from({ length: count }, (_, index) => ({
+    code: formatCardCode(startSequence + index),
+    activationToken: generateActivationToken(),
+  }));
+
+  const created = await cardRepository.createMany(values);
+
+  return created.length;
+}
+
+export const cardService = {
+  resolveRedirect,
+  activate,
+  listCards,
+  getCard,
+  updateCard,
+  setCardStatus,
+  markQrCreated,
+  generateCards,
+};

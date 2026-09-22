@@ -1,0 +1,11 @@
+# Taste
+- Prefers a clean, layered project structure organized by responsibility (e.g. `app/`, `components/`, `controllers/`, `services/`, `repositories/`, `interfaces/`, `validators/`, `db/`, `lib/`, `types/`) rather than a feature-based structure. Confidence: 0.95
+- Expects a strict one-directional layer flow: route/page → controller → service → repository → database, with each layer having a single clear responsibility. Confidence: 0.9
+- Prefers keeping all database query/communication code isolated in a repository layer (only the repository talks to the ORM). Confidence: 0.85
+- Prefers Zod for input validation, placed in a dedicated `validators/` layer, separate from controllers/services. Confidence: 0.8
+- Explicitly does not want interfaces or abstractions that aren't needed — only introduce them when they provide real benefit. Confidence: 0.9
+- Strongly anti-overengineering: don't build features, structures, or abstractions the current scope (MVP) doesn't need. Confidence: 0.9
+- Values code that is clean, easy to understand, and easy to extend. Confidence: 0.8
+- Preferred stack for new projects: Next.js App Router with TypeScript and Tailwind CSS, deployed on Vercel, Neon PostgreSQL as the database, and Drizzle as the ORM. Confidence: 0.85
+- Communicates in Indonesian (Bahasa Indonesia) — expects a technical product brief style with detailed architecture and flow descriptions. Confidence: 0.8
+- Wants marketing/landing pages to be as creative as possible and explicitly not look like generic "AI slop" (avoids the templated SaaS hero + identical feature-card look). Confidence: 0.75

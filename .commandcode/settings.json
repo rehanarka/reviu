@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node -v)",
+      "Shell(npm:*)",
+      "Shell(node -e \"console.log('NODE_ENV=', process.env.NODE_ENV); console.log('npm_config_production=', process.env.npm_config_production); console.log('npm_config_omit=', process.env.npm_config_omit)\")",
+      "Shell(dir:*)",
+      "Shell(node -e \"for (const p of ['zod','drizzle-orm','drizzle-kit','@neondatabase/serverless','dotenv','tsx']) { console.log(p, require('./node_modules/'+p+'/package.json').version) }\")",
+      "Shell(node -e \"const z=require('zod'); console.log('url:', typeof z.url); console.log('string.url:', typeof z.string().url)\")",
+      "Shell(node _zodcheck.cjs)",
+      "Shell(del:*)",
+      "Shell(npx next --help)",
+      "Shell(npx next start -p 3100)",
+      "Shell(node -e \"console.log('bg-ok'); setInterval(function(){}, 1000);\")",
+      "powershell",
+      "Shell(node _check2.cjs)",
+      "Shell(git:*)",
+      "Shell(node _envcheck.cjs)",
+      "Shell(node _dbcheck.cjs)",
+      "Shell(npx drizzle-kit push --help)",
+      "Shell(npx drizzle-kit push --force --verbose)",
+      "Shell(npx tsx _verify.ts)",
+      "Shell(cmd:*)",
+      "Shell(npx tsx _verify2.ts)",
+      "Shell(node -e \"const{config}=require('dotenv');config({path:['.env.local','.env']});console.log('ADMIN_PASSWORD defined:',process.env.ADMIN_PASSWORD!==undefined);console.log('ADMIN_PASSWORD empty:',process.env.ADMIN_PASSWORD==='');console.log('SESSION_SECRET defined:',process.env.SESSION_SECRET!==undefined);console.log('SESSION_SECRET is placeholder:',process.env.SESSION_SECRET==='change-me-too');\")",
+      "Shell(gh:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
