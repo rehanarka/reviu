@@ -11,3 +11,4 @@
 - Wants marketing/landing pages to be as creative as possible and explicitly not look like generic "AI slop" (avoids the templated SaaS hero + identical feature-card look). Confidence: 0.75
 - Expects flows to avoid dead ends: when something is missing (e.g. a destination not set), the user should be pointed to the actionable next step rather than shown a passive notice, and the relevant input should be pre-filled. Confidence: 0.65
 - Prefers features to be completable by the operator/admin alone — the admin should not have to rely on another party (end user, business) to finish a setup step. Confidence: 0.6
+- Prefers environment variables to be server-only — avoid public framework prefixes (e.g. Next.js `NEXT_PUBLIC_`) unless client code genuinely needs the value, since the prefix inlines it into the browser bundle and exposes it. Confidence: 0.8

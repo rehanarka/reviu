@@ -29,7 +29,7 @@ const MECHANIC_ROWS = [
 ];
 
 export default async function Home() {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://reviu.app").replace(/\/$/, "");
+  const baseUrl = (process.env.APP_URL ?? "https://reviu.app").replace(/\/$/, "");
   const host = baseUrl.replace(/^https?:\/\//, "");
 
   const qrSvg = await QRCode.toString(`${baseUrl}/c/${DEMO_CODE}`, {

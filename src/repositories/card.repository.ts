@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, or } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, or } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import { cards, type Card } from "@/db/schema";
@@ -50,7 +50,7 @@ async function list({ status, search }: CardFilters = {}): Promise<Card[]> {
     .select()
     .from(cards)
     .where(conditions.length > 0 ? and(...conditions) : undefined)
-    .orderBy(desc(cards.createdAt));
+    .orderBy(asc(cards.code));
 }
 
 async function markActivated(id: string, data: CardDetails): Promise<Card | null> {

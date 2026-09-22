@@ -89,7 +89,8 @@ for the business to run the activation flow.
      openssl rand -base64 32
      ```
 
-   - `NEXT_PUBLIC_APP_URL` — the public base URL encoded into QR codes. Falls back to the request
+   - `APP_URL` — the public base URL encoded into QR codes. Server-only on purpose, since no client
+     code needs it and it should not be inlined into the browser bundle. Falls back to the request
      origin when unset.
 
    Without `ADMIN_PASSWORD` and `SESSION_SECRET`, the login page renders but sign-in is refused.

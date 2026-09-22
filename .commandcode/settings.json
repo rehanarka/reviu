@@ -24,7 +24,10 @@
       "Shell(npx tsx _verify2.ts)",
       "Shell(node -e \"const{config}=require('dotenv');config({path:['.env.local','.env']});console.log('ADMIN_PASSWORD defined:',process.env.ADMIN_PASSWORD!==undefined);console.log('ADMIN_PASSWORD empty:',process.env.ADMIN_PASSWORD==='');console.log('SESSION_SECRET defined:',process.env.SESSION_SECRET!==undefined);console.log('SESSION_SECRET is placeholder:',process.env.SESSION_SECRET==='change-me-too');\")",
       "Shell(gh:*)",
-      "Shell(npx tsx _verify3.ts)"
+      "Shell(npx tsx _verify3.ts)",
+      "Shell(findstr:*)",
+      "Shell(findstr /s /m /c:\"process.env.APP_URL\" .next\\server\\*.js 2>nul & echo ---done---)",
+      "Shell(npx tsx _sortcheck.ts)"
     ],
     "deny": [],
     "defaultMode": "default"

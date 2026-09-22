@@ -16,7 +16,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/cards/[i
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL ?? request.nextUrl.origin).replace(/\/$/, "");
+  const baseUrl = (process.env.APP_URL ?? request.nextUrl.origin).replace(/\/$/, "");
   const target = `${baseUrl}/c/${card.code}`;
 
   const png = await QRCode.toBuffer(target, {
