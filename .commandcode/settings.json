@@ -31,7 +31,8 @@
       "Shell(npx tsx _validate.ts)",
       "Shell(npx tsx _placecheck.ts)",
       "Shell(npx tsx _statuscheck.ts)",
-      "Shell(npx tsx _resetcheck.ts)"
+      "Shell(npx tsx _resetcheck.ts)",
+      "Shell(npx tsx _cardcheck.ts)"
     ],
     "deny": [],
     "defaultMode": "default"
