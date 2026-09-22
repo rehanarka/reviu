@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 
 import { Button } from "@/components/button";
+import { PlaceIdHelp } from "@/components/place-id-help";
 import { TextField } from "@/components/text-field";
 import type { CardUpdateAction, CardSummary } from "@/interfaces/card";
 
@@ -25,9 +26,14 @@ export function EditCardForm({ action, card }: { action: CardUpdateAction; card:
       />
       <TextField
         name="googleReviewUrl"
-        label="Google review URL"
+        label="Review URL or Place ID"
         defaultValue={card.googleReviewUrl ?? ""}
-        hint="Where a scan lands after the redirect."
+        hint={
+          <>
+            Paste a review URL, or a Place ID like <span className="font-mono">ChIJ…</span> and
+            we&apos;ll build the link. <PlaceIdHelp />
+          </>
+        }
         error={fieldErrors?.googleReviewUrl?.[0]}
       />
 

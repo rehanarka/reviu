@@ -4,6 +4,7 @@ import type { FieldErrors } from "@/interfaces/common";
 import {
   CARD_STATUSES,
   type ActivateCardResult,
+  type BusinessListing,
   type CardActionResult,
   type CardRedirectResult,
   type CardSummary,
@@ -116,11 +117,22 @@ async function generateCards(rawInput: unknown): Promise<GenerateCardsResult> {
   return { ok: true, created };
 }
 
+async function searchBusinesses(query: string): Promise<BusinessListing[]> {
+  const trimmed = query.trim();
+
+  if (trimmed.length === 0) {
+    return [];
+  }
+
+  return cardService.searchLiveBusinesses(trimmed);
+}
+
 export const cardController = {
   resolveRedirect,
   activate,
   listCards,
   getCardDetail,
+  searchBusinesses,
   updateCard,
   updateCardStatus,
   markQrCreated,

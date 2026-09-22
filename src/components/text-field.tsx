@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type TextFieldProps = {
   name: string;
   label: string;
@@ -5,7 +7,7 @@ type TextFieldProps = {
   placeholder?: string;
   defaultValue?: string;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
 };
 
 export function TextField({

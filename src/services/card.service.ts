@@ -2,6 +2,7 @@ import type { Card } from "@/db/schema";
 import { formatCardCode, generateActivationToken } from "@/lib/card-code";
 import type {
   ActivationOutcome,
+  BusinessListing,
   CardRedirectResult,
   CardStatus,
   CardSummary,
@@ -132,11 +133,39 @@ async function generateCards(count: number): Promise<number> {
   return created.length;
 }
 
+/**
+ * Businesses that are live (active card with a destination) and match the name.
+ * De-duplicated, because one business may hold several cards.
+ */
+async function searchLiveBusinesses(query: string): Promise<BusinessListing[]> {
+  const matches = await cardRepository.listLiveByBusinessName(query, 20);
+  const seen = new Set<string>();
+  const listings: BusinessListing[] = [];
+
+  for (const card of matches) {
+    if (!card.businessName || !card.googleReviewUrl) {
+      continue;
+    }
+
+    const key = card.businessName.toLowerCase();
+
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+    listings.push({ businessName: card.businessName, code: card.code });
+  }
+
+  return listings;
+}
+
 export const cardService = {
   resolveRedirect,
   activate,
   listCards,
   getCard,
+  searchLiveBusinesses,
   updateCard,
   setCardStatus,
   markQrCreated,

@@ -35,6 +35,12 @@ export type CardRedirectResult =
   | { kind: "needs_activation" }
   | { kind: "ready"; reviewUrl: string };
 
+/** A live business that can be found by name and sent to its review page. */
+export type BusinessListing = {
+  businessName: string;
+  code: string;
+};
+
 /**
  * Outcome of an activation attempt, produced by the card service and mapped to
  * user-facing messages by the controller/form.

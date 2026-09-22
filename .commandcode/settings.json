@@ -27,7 +27,9 @@
       "Shell(npx tsx _verify3.ts)",
       "Shell(findstr:*)",
       "Shell(findstr /s /m /c:\"process.env.APP_URL\" .next\\server\\*.js 2>nul & echo ---done---)",
-      "Shell(npx tsx _sortcheck.ts)"
+      "Shell(npx tsx _sortcheck.ts)",
+      "Shell(npx tsx _validate.ts)",
+      "Shell(npx tsx _placecheck.ts)"
     ],
     "deny": [],
     "defaultMode": "default"

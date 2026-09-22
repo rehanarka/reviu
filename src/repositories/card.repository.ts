@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, or } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, isNotNull, or } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import { cards, type Card } from "@/db/schema";
@@ -125,10 +125,28 @@ async function findLatestSequence(): Promise<number> {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+/** Live cards (active, with a destination) whose business name matches the query. */
+async function listLiveByBusinessName(query: string, limit: number): Promise<Card[]> {
+  return getDb()
+    .select()
+    .from(cards)
+    .where(
+      and(
+        eq(cards.status, "active"),
+        isNotNull(cards.businessName),
+        isNotNull(cards.googleReviewUrl),
+        ilike(cards.businessName, `%${query}%`),
+      ),
+    )
+    .orderBy(asc(cards.businessName), asc(cards.code))
+    .limit(limit);
+}
+
 export const cardRepository = {
   findByCode,
   findById,
   list,
+  listLiveByBusinessName,
   markActivated,
   updateDetails,
   setStatus,

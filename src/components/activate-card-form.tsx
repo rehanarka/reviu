@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 
 import { Button } from "@/components/button";
+import { PlaceIdHelp } from "@/components/place-id-help";
 import { TextField } from "@/components/text-field";
 import type { ActivateCardAction, ActivateCardError } from "@/interfaces/card";
 
@@ -59,9 +60,14 @@ export function ActivateCardForm({
       />
       <TextField
         name="googleReviewUrl"
-        label="Google review URL"
-        placeholder="https://g.page/r/..."
-        hint="Where customers land after scanning."
+        label="Review URL or Place ID"
+        placeholder="https://g.page/r/... or ChIJ..."
+        hint={
+          <>
+            Paste a review URL, or a Place ID like <span className="font-mono">ChIJ…</span> and
+            we&apos;ll build the link. <PlaceIdHelp />
+          </>
+        }
         error={fieldErrors?.googleReviewUrl?.[0]}
       />
 

@@ -22,9 +22,10 @@ card has no destination yet, the visitor is sent to the activation form instead 
 | ------------------------ | --------- | ------------------------------------------------------------------- |
 | `/`                      | Public    | Landing page                                                        |
 | `/c/[code]`              | Customer  | Redirects to the destination, or to `/activate` when none is set      |
+| `/find`                  | Public    | Searches live businesses by name and links to their review page      |
 | `/activate`              | Business  | Claims a card with its code, token, and destination (`?code=` pre-fill) |
 | `/login`                 | Admin     | Password sign in                                                    |
-| `/dashboard`             | Admin     | Lists cards, filters them, generates new cards                       |
+| `/dashboard`             | Admin     | Lists cards by code, filters them, generates new cards                |
 | `/dashboard/cards/[id]`  | Admin     | Destination, activation credentials, disable/enable, QR              |
 | `/api/cards/[id]/qr`     | Admin     | Returns the card QR as a PNG (session protected)                     |
 
@@ -178,6 +179,41 @@ Two ways to activate a card:
 
 1. The business enters the code and token at `/activate`.
 2. The admin saves a business name and destination, which activates the card directly.
+
+## Business directory (`/find`)
+
+Type a business name and the page lists matching businesses; clicking one goes through
+`/c/<code>`, so the same redirect rules apply. Only **live** cards (active, with a destination)
+appear, and results are de-duplicated by name because one business may hold several cards. A
+business that is not activated is never listed.
+
+The list currently comes from your own `cards` table. Swapping in a Google Places lookup (so an
+admin can search Google and have a review URL filled in automatically) would only need a new
+method in `src/repositories/` plus a service call, since the page and controller already treat the
+source as an implementation detail.
+
+## Review URLs and Place IDs
+
+The destination field accepts either form:
+
+- A ready-made review URL (for example `https://g.page/r/...`), stored as-is.
+- A bare Google Place ID, stored as
+  `https://search.google.com/local/writereview?placeid=<PLACE_ID>`.
+
+The rule: anything starting with `http://` or `https://` is kept as a URL, and any other token of
+letters, numbers, `-` and `_` (at least 10 characters) is treated as a Place ID and expanded. Place
+IDs do **not** all start with `ChIJ`; Google's own examples include `GhIJ…` and long `Eicx…` values,
+and there is no documented maximum length, so the check is on the character set rather than a prefix.
+
+Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id)
+is free and needs no API key: search the business, copy the value, and paste it into the dashboard or
+the activation form. Storing a Place ID is explicitly allowed; they are exempt from the Maps caching
+restrictions. Refreshing one older than 12 months, however, does need the Places API.
+
+Looking a business up by name to get the Place ID automatically would require the Google Places API,
+which needs billing enabled on the Cloud project (there is a free monthly quota, but a card is
+required). That integration would sit behind a `GOOGLE_PLACES_API_KEY` and only change the
+repository and service layers.
 
 ## QR codes
 

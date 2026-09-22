@@ -8,12 +8,36 @@ const businessNameField = z
   .min(1, { error: "Business name is required" })
   .max(120, { error: "Business name must be 120 characters or fewer" });
 
+/**
+ * A Place ID has no fixed prefix and no documented maximum length: Google's own
+ * examples include `ChIJ…`, `GhIJ…` and long `Eicx…` strings. They all use
+ * URL-safe base64 characters, and real IDs run to tens of characters, so a bare
+ * token in that alphabet is treated as a Place ID. Anything with an http(s)
+ * scheme is kept as a ready-made URL.
+ */
+const PLACE_ID_PATTERN = /^[A-Za-z0-9_-]{10,}$/;
+
+const REVIEW_LINK_PREFIX = "https://search.google.com/local/writereview?placeid=";
+
 const googleReviewUrlField = z
-  .url({ error: "Google review URL must be a valid URL" })
-  .max(2048, { error: "Google review URL is too long" })
-  .refine((value) => /^https?:\/\//i.test(value), {
-    error: "Google review URL must start with http:// or https://",
-  });
+  .string({ error: "Review URL or Place ID is required" })
+  .trim()
+  .min(1, { error: "Review URL or Place ID is required" })
+  .max(2048, { error: "Review URL or Place ID is too long" })
+  .transform((value) => {
+    if (/^https?:\/\//i.test(value)) {
+      return value;
+    }
+
+    return PLACE_ID_PATTERN.test(value) ? `${REVIEW_LINK_PREFIX}${value}` : value;
+  })
+  .pipe(
+    z
+      .url({ error: "Enter a review URL, or a Place ID from Google's Place ID finder" })
+      .refine((value) => /^https?:\/\//i.test(value), {
+        error: "The review URL must start with http:// or https://",
+      }),
+  );
 
 export const activateCardSchema = z.object({
   cardCode: z
