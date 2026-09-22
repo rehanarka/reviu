@@ -26,7 +26,7 @@ card has no destination yet, the visitor is sent to the activation form instead 
 | `/activate`              | Business  | Claims a card with its code, token, and destination (`?code=` pre-fill) |
 | `/login`                 | Admin     | Password sign in                                                    |
 | `/dashboard`             | Admin     | Lists cards by code, filters them, generates new cards                |
-| `/dashboard/cards/[id]`  | Admin     | Destination, activation credentials, disable/enable, QR              |
+| `/dashboard/cards/[id]`  | Admin     | Destination, activation credentials, reset, QR                       |
 | `/api/cards/[id]/qr`     | Admin     | Returns the card QR as a PNG (session protected)                     |
 
 ## Project structure
@@ -57,7 +57,8 @@ Request flow: `app route → controller → service → repository → database`
 
 - Destination set → 307 redirect to the Google review URL.
 - No destination yet → redirect to `/activate?code=...` with the code already filled in.
-- Card disabled → a "no longer in use" notice. Unknown code → 404.
+- Unknown code → 404. There is no "switched off" state: a card is either live or waiting to be
+  activated.
 
 **Activation (business)**
 
@@ -69,6 +70,10 @@ Request flow: `app route → controller → service → repository → database`
 
 Saving a destination on an inactive card activates it immediately, so the admin never has to wait
 for the business to run the activation flow.
+
+Resetting a card clears the business name and the destination and puts it back to `inactive`. The
+row itself is never deleted, and the code, the QR, and the activation token all survive, so the
+printed card stays valid and can be claimed again.
 
 ## Getting started
 
@@ -152,7 +157,7 @@ A single `cards` table holds one row per physical card:
 | ------------------- | ----------- | ------------------------------------------------- |
 | `id`                | uuid        | Primary key                                       |
 | `code`              | text        | Unique, printed on the card (`CARD-000001`)       |
-| `status`            | text        | `inactive`, `active`, or `disabled`               |
+| `status`            | text        | `inactive` or `active`                            |
 | `business_name`     | text        | Set on activation                                 |
 | `google_review_url` | text        | Redirect destination, set on activation           |
 | `activation_token`  | text        | Required to claim the card                        |

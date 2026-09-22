@@ -1,11 +1,8 @@
 import type { FieldErrors } from "@/interfaces/common";
 
-export const CARD_STATUSES = ["inactive", "active", "disabled"] as const;
+export const CARD_STATUSES = ["inactive", "active"] as const;
 
 export type CardStatus = (typeof CARD_STATUSES)[number];
-
-/** Statuses an admin is allowed to toggle between from the dashboard. */
-export const ADMIN_TOGGLE_STATUSES = ["active", "disabled"] as const;
 
 /**
  * Card row shape exposed to the dashboard. Includes the activation token because
@@ -31,7 +28,6 @@ export type CardSummary = {
  */
 export type CardRedirectResult =
   | { kind: "not_found" }
-  | { kind: "disabled" }
   | { kind: "needs_activation" }
   | { kind: "ready"; reviewUrl: string };
 

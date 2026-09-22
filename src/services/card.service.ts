@@ -8,11 +8,7 @@ import type {
   CardSummary,
 } from "@/interfaces/card";
 import { cardRepository } from "@/repositories/card.repository";
-import type {
-  ActivateCardInput,
-  UpdateCardInput,
-  UpdateCardStatusInput,
-} from "@/validators/card";
+import type { ActivateCardInput, UpdateCardInput } from "@/validators/card";
 
 type CardFilters = {
   status?: CardStatus;
@@ -37,10 +33,6 @@ async function resolveRedirect(code: string): Promise<CardRedirectResult> {
 
   if (!card) {
     return { kind: "not_found" };
-  }
-
-  if (card.status === "disabled") {
-    return { kind: "disabled" };
   }
 
   if (card.status !== "active" || !card.googleReviewUrl) {
@@ -98,8 +90,7 @@ async function updateCard(input: UpdateCardInput): Promise<"updated" | "not_foun
   });
 
   // A saved destination is what makes a card live, so an admin can activate a
-  // card without waiting for the business to run the token flow. Cards the admin
-  // switched off stay off.
+  // card without waiting for the business to run the token flow.
   if (existing.status === "inactive") {
     await cardRepository.setStatus(input.id, "active");
   }
@@ -107,10 +98,14 @@ async function updateCard(input: UpdateCardInput): Promise<"updated" | "not_foun
   return "updated";
 }
 
-async function setCardStatus(input: UpdateCardStatusInput): Promise<"updated" | "not_found"> {
-  const card = await cardRepository.setStatus(input.id, input.status);
+/**
+ * Clears the business name and destination and puts the card back to inactive.
+ * The card row, its code, and its printed QR all stay.
+ */
+async function resetCard(id: string): Promise<"reset" | "not_found"> {
+  const card = await cardRepository.resetCard(id);
 
-  return card ? "updated" : "not_found";
+  return card ? "reset" : "not_found";
 }
 
 async function markQrCreated(id: string): Promise<"created" | "not_found"> {
@@ -167,7 +162,7 @@ export const cardService = {
   getCard,
   searchLiveBusinesses,
   updateCard,
-  setCardStatus,
+  resetCard,
   markQrCreated,
   generateCards,
 };

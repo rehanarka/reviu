@@ -1,9 +1,10 @@
 import Link from "next/link";
 
-import { markQrCreatedAction, setCardStatusAction } from "@/app/dashboard/actions";
+import { markQrCreatedAction, resetCardAction } from "@/app/dashboard/actions";
 import { Button, buttonStyles } from "@/components/button";
 import { CardStatusBadge } from "@/components/card-status-badge";
 import { QrDialog } from "@/components/qr-dialog";
+import { ResetCardButton } from "@/components/reset-card-button";
 import type { CardSummary } from "@/interfaces/card";
 
 export function CardsTable({ cards }: { cards: CardSummary[] }) {
@@ -32,24 +33,8 @@ export function CardsTable({ cards }: { cards: CardSummary[] }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 md:justify-end">
-            {card.status === "active" ? (
-              <form action={setCardStatusAction}>
-                <input type="hidden" name="id" value={card.id} />
-                <input type="hidden" name="status" value="disabled" />
-                <Button type="submit" variant="secondary" size="sm">
-                  Disable
-                </Button>
-              </form>
-            ) : null}
-
-            {card.status === "disabled" ? (
-              <form action={setCardStatusAction}>
-                <input type="hidden" name="id" value={card.id} />
-                <input type="hidden" name="status" value="active" />
-                <Button type="submit" variant="secondary" size="sm">
-                  Enable
-                </Button>
-              </form>
+            {card.status === "active" || card.businessName || card.googleReviewUrl ? (
+              <ResetCardButton cardId={card.id} code={card.code} action={resetCardAction} />
             ) : null}
 
             {card.qrCreatedAt ? (

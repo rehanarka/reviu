@@ -86,6 +86,17 @@ async function setStatus(id: string, status: CardStatus): Promise<Card | null> {
   return card ?? null;
 }
 
+/** Clears the claimed details and returns the card to its unclaimed state. */
+async function resetCard(id: string): Promise<Card | null> {
+  const [card] = await getDb()
+    .update(cards)
+    .set({ status: "inactive", businessName: null, googleReviewUrl: null })
+    .where(eq(cards.id, id))
+    .returning();
+
+  return card ?? null;
+}
+
 async function markQrCreated(id: string): Promise<Card | null> {
   const [card] = await getDb()
     .update(cards)
@@ -150,6 +161,7 @@ export const cardRepository = {
   markActivated,
   updateDetails,
   setStatus,
+  resetCard,
   markQrCreated,
   createMany,
   findLatestSequence,

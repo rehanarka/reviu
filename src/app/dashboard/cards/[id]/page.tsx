@@ -6,10 +6,11 @@ import { Button, buttonStyles } from "@/components/button";
 import { CardStatusBadge } from "@/components/card-status-badge";
 import { CopyField } from "@/components/copy-field";
 import { EditCardForm } from "@/components/edit-card-form";
+import { ResetCardButton } from "@/components/reset-card-button";
 import { cardController } from "@/controllers/card.controller";
 import { requireAdmin } from "@/lib/auth";
 
-import { markQrCreatedAction, setCardStatusAction, updateCardAction } from "../../actions";
+import { markQrCreatedAction, resetCardAction, updateCardAction } from "../../actions";
 
 export default async function CardDetailPage(props: PageProps<"/dashboard/cards/[id]">) {
   await requireAdmin();
@@ -22,6 +23,8 @@ export default async function CardDetailPage(props: PageProps<"/dashboard/cards/
   }
 
   const qrSrc = `/api/cards/${card.id}/qr`;
+  const canReset =
+    card.status === "active" || Boolean(card.businessName) || Boolean(card.googleReviewUrl);
 
   return (
     <div className="flex flex-col gap-7">
@@ -111,29 +114,24 @@ export default async function CardDetailPage(props: PageProps<"/dashboard/cards/
             <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
               {card.status === "active"
                 ? "Live. Every scan redirects to the destination."
-                : card.status === "disabled"
-                  ? "Turned off. Scans show a notice instead of redirecting."
-                  : "Not live yet. Save a destination on the left and it switches on."}
+                : "Not live yet. Save a destination on the left and it switches on."}
             </p>
 
-            {card.status === "active" ? (
-              <form action={setCardStatusAction} className="mt-4">
-                <input type="hidden" name="id" value={card.id} />
-                <input type="hidden" name="status" value="disabled" />
-                <Button type="submit" variant="secondary">
-                  Disable this card
-                </Button>
-              </form>
-            ) : null}
-
-            {card.status === "disabled" ? (
-              <form action={setCardStatusAction} className="mt-4">
-                <input type="hidden" name="id" value={card.id} />
-                <input type="hidden" name="status" value="active" />
-                <Button type="submit" variant="secondary">
-                  Turn it back on
-                </Button>
-              </form>
+            {canReset ? (
+              <div className="mt-4">
+                <ResetCardButton
+                  cardId={card.id}
+                  code={card.code}
+                  action={resetCardAction}
+                  label="Reset card"
+                  size="md"
+                  variant="secondary"
+                />
+                <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                  Reset clears the business name and the review URL and returns the card to
+                  inactive. The code, the QR, and the activation token stay the same.
+                </p>
+              </div>
             ) : null}
           </section>
         </div>

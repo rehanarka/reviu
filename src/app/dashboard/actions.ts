@@ -50,13 +50,10 @@ export async function updateCardAction(
   return result;
 }
 
-export async function setCardStatusAction(formData: FormData): Promise<void> {
+export async function resetCardAction(formData: FormData): Promise<void> {
   await requireAdmin();
 
-  await cardController.updateCardStatus({
-    id: formData.get("id"),
-    status: formData.get("status"),
-  });
+  await cardController.resetCard({ id: formData.get("id") });
 
   revalidateDashboard();
 }

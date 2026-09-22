@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-import { ADMIN_TOGGLE_STATUSES } from "@/interfaces/card";
-
 const businessNameField = z
   .string({ error: "Business name is required" })
   .trim()
@@ -59,11 +57,6 @@ export const updateCardSchema = z.object({
   googleReviewUrl: googleReviewUrlField,
 });
 
-export const updateCardStatusSchema = z.object({
-  id: z.uuid({ error: "Invalid card id" }),
-  status: z.enum(ADMIN_TOGGLE_STATUSES, { error: "Invalid status" }),
-});
-
 export const cardIdSchema = z.object({
   id: z.uuid({ error: "Invalid card id" }),
 });
@@ -78,6 +71,5 @@ export const generateCardsSchema = z.object({
 
 export type ActivateCardInput = z.infer<typeof activateCardSchema>;
 export type UpdateCardInput = z.infer<typeof updateCardSchema>;
-export type UpdateCardStatusInput = z.infer<typeof updateCardStatusSchema>;
 export type CardIdInput = z.infer<typeof cardIdSchema>;
 export type GenerateCardsInput = z.infer<typeof generateCardsSchema>;

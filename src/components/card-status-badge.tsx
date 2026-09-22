@@ -3,13 +3,11 @@ import type { CardStatus } from "@/interfaces/card";
 const STATUS_STYLES: Record<CardStatus, string> = {
   active: "border-emerald-200 bg-emerald-50 text-emerald-800",
   inactive: "border-amber-200 bg-amber-50 text-amber-800",
-  disabled: "border-line bg-paper-deep text-ink-soft",
 };
 
 const STATUS_LABELS: Record<CardStatus, string> = {
   active: "Active",
   inactive: "Inactive",
-  disabled: "Disabled",
 };
 
 export function CardStatusBadge({ status }: { status: CardStatus }) {

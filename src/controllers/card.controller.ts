@@ -17,7 +17,6 @@ import {
   cardIdSchema,
   generateCardsSchema,
   updateCardSchema,
-  updateCardStatusSchema,
 } from "@/validators/card";
 
 export type CardListFilters = {
@@ -81,16 +80,16 @@ async function updateCard(rawInput: unknown): Promise<CardUpdateResult> {
   return outcome === "updated" ? { ok: true } : { ok: false, type: "not_found" };
 }
 
-async function updateCardStatus(rawInput: unknown): Promise<CardActionResult> {
-  const parsed = updateCardStatusSchema.safeParse(rawInput);
+async function resetCard(rawInput: unknown): Promise<CardActionResult> {
+  const parsed = cardIdSchema.safeParse(rawInput);
 
   if (!parsed.success) {
     return { ok: false, type: "not_found" };
   }
 
-  const outcome = await cardService.setCardStatus(parsed.data);
+  const outcome = await cardService.resetCard(parsed.data.id);
 
-  return outcome === "updated" ? { ok: true } : { ok: false, type: "not_found" };
+  return outcome === "reset" ? { ok: true } : { ok: false, type: "not_found" };
 }
 
 async function markQrCreated(rawInput: unknown): Promise<CardActionResult> {
@@ -134,7 +133,7 @@ export const cardController = {
   getCardDetail,
   searchBusinesses,
   updateCard,
-  updateCardStatus,
+  resetCard,
   markQrCreated,
   generateCards,
 };
