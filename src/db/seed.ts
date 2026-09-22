@@ -11,9 +11,11 @@ const CARD_COUNT = 5;
 async function main() {
   const db = getDb();
 
+  const now = new Date();
   const values = Array.from({ length: CARD_COUNT }, (_, index) => ({
     code: formatCardCode(index + 1),
     activationToken: generateActivationToken(),
+    qrCreatedAt: now,
   }));
 
   const inserted = await db

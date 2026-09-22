@@ -14,6 +14,13 @@ type CardDetails = {
   googleReviewUrl: string;
 };
 
+/** A freshly issued card. `qrCreatedAt` is set because a new card ships QR-ready. */
+type NewCardValues = {
+  code: string;
+  activationToken: string;
+  qrCreatedAt: Date;
+};
+
 async function findByCode(code: string): Promise<Card | null> {
   const [card] = await getDb()
     .select()
@@ -107,7 +114,7 @@ async function markQrCreated(id: string): Promise<Card | null> {
   return card ?? null;
 }
 
-async function createMany(values: { code: string; activationToken: string }[]): Promise<Card[]> {
+async function createMany(values: NewCardValues[]): Promise<Card[]> {
   if (values.length === 0) {
     return [];
   }

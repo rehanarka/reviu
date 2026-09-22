@@ -114,13 +114,19 @@ async function markQrCreated(id: string): Promise<"created" | "not_found"> {
   return card ? "created" : "not_found";
 }
 
-/** Creates `count` inactive cards, continuing the existing code sequence. */
+/**
+ * Creates `count` inactive cards, continuing the existing code sequence. The QR
+ * is marked as created up front, because a card's QR only encodes `/c/<code>`
+ * and never changes, so a new batch is printable straight away.
+ */
 async function generateCards(count: number): Promise<number> {
   const startSequence = (await cardRepository.findLatestSequence()) + 1;
+  const now = new Date();
 
   const values = Array.from({ length: count }, (_, index) => ({
     code: formatCardCode(startSequence + index),
     activationToken: generateActivationToken(),
+    qrCreatedAt: now,
   }));
 
   const created = await cardRepository.createMany(values);
