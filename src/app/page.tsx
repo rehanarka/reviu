@@ -106,48 +106,92 @@ export default async function Home() {
             </div>
 
             <div className="relative">
-              <div className="reviu-tilt-in relative mx-auto w-full max-w-[22rem] rounded-[1.25rem] border border-line bg-white p-5 shadow-[0_1px_2px_rgba(43,38,34,0.06),0_22px_45px_-28px_rgba(43,38,34,0.45)]">
-                <div className="flex items-start justify-between gap-3">
+              <div className="reviu-tilt-in relative mx-auto w-full max-w-[23rem] overflow-hidden rounded-[1.5rem] border border-line bg-white p-6 shadow-[0_1px_2px_rgba(15,32,68,0.06),0_26px_50px_-30px_rgba(15,32,68,0.5)]">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full bg-accent/30"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -left-10 bottom-16 size-24 rounded-full bg-secondary/10"
+                />
+
+                <div className="relative flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-lg text-ink">Kopi Senja</p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
-                      Jakarta · since 2019
+                    <p className="font-display text-xl leading-none text-primary">
+                      Review <span className="text-secondary">Kami</span>
+                    </p>
+                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+                      Kopi Senja · Jakarta
                     </p>
                   </div>
-                  <span className="inline-flex items-center rounded-full border border-stamp/40 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stamp">
+                  <span className="inline-flex items-center rounded-full border border-secondary/40 bg-secondary/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-secondary">
                     NFC
                   </span>
                 </div>
 
-                <div className="mt-5 flex items-center gap-3">
-                  <span aria-hidden className="font-mono text-xs tracking-[0.2em] text-stamp">
+                <div className="relative mt-4 flex items-center gap-2">
+                  <span aria-hidden className="font-mono text-sm tracking-[0.2em] text-accent">
                     ★★★★★
                   </span>
                   <span className="font-mono text-[11px] text-ink-soft">5.0 · 1,284 reviews</span>
+                  <span aria-hidden className="ml-0.5 text-xs text-danger">
+                    ♥
+                  </span>
                 </div>
 
-                <div
-                  className="mx-auto mt-5 w-36 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-                  dangerouslySetInnerHTML={{ __html: qrSvg }}
-                />
+                <div className="relative mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+                  <div className="relative">
+                    <div className="rounded-2xl border-2 border-secondary bg-white p-2.5">
+                      <div
+                        className="size-24 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+                        dangerouslySetInnerHTML={{ __html: qrSvg }}
+                      />
+                    </div>
+                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white">
+                      Scan
+                    </span>
+                  </div>
 
-                <div className="mt-5 flex items-end justify-between gap-3 border-t border-line pt-4">
+                  <div className="flex justify-self-center">
+                    <div className="flex aspect-square w-28 flex-col items-center justify-center gap-1.5 rounded-full border-2 border-secondary bg-secondary/5">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden className="size-8 text-primary">
+                        <path
+                          d="M6 8.5a8 8 0 0 0 0 7"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M10 6.5a11 11 0 0 1 0 11"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M14 4.5a14 14 0 0 1 0 15"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-primary">
+                        Tap
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative mt-5 flex items-end justify-between gap-3 border-t border-line pt-4">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
                       Card code
                     </p>
-                    <p className="mt-0.5 font-mono text-sm text-ink">{DEMO_CODE}</p>
+                    <p className="mt-0.5 font-mono text-sm text-primary">{DEMO_CODE}</p>
                   </div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
                     Tap or scan
                   </p>
-                </div>
-
-                <div className="absolute -bottom-4 -left-3 rotate-[-8deg] rounded-full border-2 border-stamp bg-paper/90 px-3 py-2 text-center leading-none">
-                  <span className="block font-display text-base text-stamp">5.0</span>
-                  <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.14em] text-stamp">
-                    review
-                  </span>
                 </div>
               </div>
 
@@ -173,7 +217,7 @@ export default async function Home() {
                   className="lg:border-t lg:border-line lg:px-8 lg:first:pl-0 lg:last:pr-0"
                 >
                   <div className="flex items-baseline gap-3 lg:pt-6">
-                    <span aria-hidden className="font-mono text-xs text-stamp">
+                    <span aria-hidden className="font-mono text-xs text-secondary">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-display text-xl text-ink">{step.title}</h3>
@@ -197,7 +241,7 @@ export default async function Home() {
                 New review page, new location, new client? Edit one field. The code printed on the
                 card never moves, so nothing ends up in a drawer.
               </p>
-              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-stamp">
+              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
                 Nothing to reprint
               </p>
             </div>

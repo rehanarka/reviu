@@ -32,7 +32,7 @@ export default async function FindPage(props: PageProps<"/find">) {
           defaultValue={query}
           placeholder="Kopi Senja"
           autoComplete="off"
-          className="min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-stamp focus:ring-2 focus:ring-stamp/15 sm:text-sm"
+          className="min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-secondary focus:ring-2 focus:ring-secondary/15 sm:text-sm"
         />
         <Button type="submit" variant="primary">
           Search
@@ -56,7 +56,7 @@ export default async function FindPage(props: PageProps<"/find">) {
                       {business.code}
                     </span>
                   </span>
-                  <span aria-hidden className="font-mono text-xs text-stamp">
+                  <span aria-hidden className="font-mono text-xs text-secondary">
                     review →
                   </span>
                 </Link>

@@ -24,7 +24,7 @@ export function ActivateCardForm({
 
   if (state?.ok) {
     return (
-      <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+      <div role="status" className="rounded-xl border border-success/40 bg-success/10 p-4 text-sm text-success-deep">
         <p className="font-medium">Card activated</p>
         <p className="mt-1 leading-relaxed">
           Scanning or tapping this card now sends customers to your Google review page.
@@ -72,7 +72,7 @@ export function ActivateCardForm({
       />
 
       {formError ? (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {formError}
         </p>
       ) : null}

@@ -1,11 +1,12 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "accent" | "ghost";
 type Size = "md" | "sm";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-stamp-deep text-paper hover:bg-ink",
-  secondary: "border border-line bg-white text-ink hover:bg-paper-deep",
+  primary: "bg-primary text-white hover:bg-primary-deep",
+  accent: "bg-secondary text-white hover:bg-secondary-deep",
+  secondary: "border border-line bg-white text-primary hover:bg-paper-deep",
   ghost: "text-ink-soft hover:bg-paper-deep hover:text-ink",
 };
 

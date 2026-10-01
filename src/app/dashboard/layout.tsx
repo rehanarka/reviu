@@ -1,5 +1,6 @@
 import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/button";
+import { DashboardNav } from "@/components/dashboard-nav";
 import { requireAdmin } from "@/lib/auth";
 
 import { logoutAction } from "./actions";
@@ -13,9 +14,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-5">
             <BrandMark href="/dashboard" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
-              Admin
-            </span>
+            <DashboardNav />
           </div>
           <form action={logoutAction}>
             <Button type="submit" variant="ghost" size="sm">

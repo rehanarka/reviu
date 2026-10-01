@@ -38,12 +38,12 @@ export function TextField({
         aria-describedby={describedBy}
         className={`min-h-11 w-full rounded-lg border bg-white px-3 text-base text-ink outline-none transition placeholder:text-ink-soft/60 focus:ring-2 sm:text-sm ${
           error
-            ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-            : "border-line focus:border-stamp focus:ring-stamp/15"
+            ? "border-danger focus:border-danger focus:ring-danger/15"
+            : "border-line focus:border-secondary focus:ring-secondary/15"
         }`}
       />
       {error ? (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-danger">
           {error}
         </p>
       ) : hint ? (

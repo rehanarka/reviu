@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CardFilters } from "@/components/card-filters";
 import { CardsTable } from "@/components/cards-table";
 import { GenerateCardsForm } from "@/components/generate-cards-form";
+import { Modal } from "@/components/modal";
 import { cardController } from "@/controllers/card.controller";
 import { CARD_STATUSES } from "@/interfaces/card";
 import { requireAdmin } from "@/lib/auth";
@@ -26,7 +27,7 @@ export default async function DashboardPage(props: PageProps<"/dashboard">) {
 
   return (
     <div className="flex flex-col gap-7">
-      <section className="grid gap-6 rounded-2xl border border-line bg-paper-deep/50 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-start md:p-6">
+      <section className="flex flex-col gap-5 rounded-2xl border border-line bg-paper-deep/50 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
         <div>
           <h1 className="font-display text-2xl text-ink">Cards</h1>
           <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-soft">
@@ -34,7 +35,15 @@ export default async function DashboardPage(props: PageProps<"/dashboard">) {
             like. The printed QR and the NFC tag keep working.
           </p>
         </div>
-        <GenerateCardsForm action={generateCardsAction} />
+        <Modal
+          label="Generate cards"
+          title="Generate cards"
+          description="Codes continue from the last issued card and stay inactive until a business claims them."
+          triggerVariant="primary"
+          triggerSize="md"
+        >
+          <GenerateCardsForm action={generateCardsAction} />
+        </Modal>
       </section>
 
       <section className="flex flex-col gap-4">

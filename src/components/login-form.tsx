@@ -32,7 +32,7 @@ export function LoginForm({ action }: { action: LoginAction }) {
       />
 
       {formError ? (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {formError}
         </p>
       ) : null}

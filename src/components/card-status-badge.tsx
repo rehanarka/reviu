@@ -1,8 +1,8 @@
 import type { CardStatus } from "@/interfaces/card";
 
 const STATUS_STYLES: Record<CardStatus, string> = {
-  active: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  inactive: "border-amber-200 bg-amber-50 text-amber-800",
+  active: "border-success/40 bg-success/10 text-success-deep",
+  inactive: "border-accent bg-accent/20 text-warning",
 };
 
 const STATUS_LABELS: Record<CardStatus, string> = {

@@ -25,8 +25,8 @@ export function CardFilters({ status, search }: { status?: CardStatus; search?: 
               aria-current={isCurrent ? "page" : undefined}
               className={`inline-flex min-h-9 items-center rounded-full border px-3 text-xs font-medium transition ${
                 isCurrent
-                  ? "border-ink bg-ink text-paper"
-                  : "border-line bg-white text-ink-soft hover:border-ink/30 hover:text-ink"
+                  ? "border-primary bg-primary text-white"
+                  : "border-line bg-white text-ink-soft hover:border-primary/30 hover:text-ink"
               }`}
             >
               {tab.label}
@@ -45,7 +45,7 @@ export function CardFilters({ status, search }: { status?: CardStatus; search?: 
           name="q"
           defaultValue={search ?? ""}
           placeholder="Search code or business"
-          className="min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none transition focus:border-stamp focus:ring-2 focus:ring-stamp/15 sm:w-64 sm:text-sm"
+          className="min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none transition focus:border-secondary focus:ring-2 focus:ring-secondary/15 sm:w-64 sm:text-sm"
         />
         <Button type="submit" variant="secondary">
           Search

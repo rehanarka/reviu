@@ -38,13 +38,13 @@ export function EditCardForm({ action, card }: { action: CardUpdateAction; card:
       />
 
       {missing ? (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           This card no longer exists.
         </p>
       ) : null}
 
       {state?.ok ? (
-        <p role="status" className="text-sm text-emerald-700">
+        <p role="status" className="text-sm text-success-deep">
           Changes saved.
         </p>
       ) : null}
