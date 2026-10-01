@@ -4,6 +4,12 @@ export const TRANSACTION_TYPES = ["income", "expense"] as const;
 
 export type TransactionType = (typeof TRANSACTION_TYPES)[number];
 
+/** Filters for the finance ledger. `date` is a `YYYY-MM-DD` day. */
+export type FinanceFilters = {
+  type?: TransactionType;
+  date?: string;
+};
+
 /** A single money movement as exposed to the dashboard. Amounts are whole rupiah. */
 export type TransactionSummary = {
   id: string;

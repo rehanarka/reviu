@@ -1,5 +1,5 @@
 import type { Transaction } from "@/db/schema";
-import type { FinanceSummary, TransactionSummary } from "@/interfaces/finance";
+import type { FinanceFilters, FinanceSummary, TransactionSummary } from "@/interfaces/finance";
 import { financeRepository } from "@/repositories/finance.repository";
 import type { CreateTransactionInput } from "@/validators/finance";
 
@@ -25,8 +25,8 @@ async function createTransaction(input: CreateTransactionInput): Promise<void> {
   });
 }
 
-async function listTransactions(): Promise<TransactionSummary[]> {
-  const rows = await financeRepository.list();
+async function listTransactions(filters: FinanceFilters = {}): Promise<TransactionSummary[]> {
+  const rows = await financeRepository.list(filters);
 
   return rows.map(toSummary);
 }

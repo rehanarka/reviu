@@ -1,8 +1,8 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import { transactions, type Transaction } from "@/db/schema";
-import type { FinanceSummary, TransactionType } from "@/interfaces/finance";
+import type { FinanceFilters, FinanceSummary, TransactionType } from "@/interfaces/finance";
 
 type NewTransactionValues = {
   title: string;
@@ -18,10 +18,28 @@ async function create(values: NewTransactionValues): Promise<Transaction> {
   return transaction;
 }
 
-async function list(): Promise<Transaction[]> {
+async function list(filters: FinanceFilters = {}): Promise<Transaction[]> {
+  const conditions = [];
+
+  if (filters.type) {
+    conditions.push(eq(transactions.type, filters.type));
+  }
+
+  if (filters.date) {
+    const start = new Date(`${filters.date}T00:00:00.000Z`);
+
+    if (!Number.isNaN(start.getTime())) {
+      const end = new Date(start);
+      end.setUTCDate(end.getUTCDate() + 1);
+      conditions.push(gte(transactions.occurredAt, start));
+      conditions.push(lt(transactions.occurredAt, end));
+    }
+  }
+
   return getDb()
     .select()
     .from(transactions)
+    .where(conditions.length > 0 ? and(...conditions) : undefined)
     .orderBy(desc(transactions.occurredAt), desc(transactions.createdAt));
 }
 

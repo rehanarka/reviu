@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { FinanceFilters } from "@/components/finance-filters";
 import { FinanceForm } from "@/components/finance-form";
 import { FinanceSummaryCards } from "@/components/finance-summary";
 import { Modal } from "@/components/modal";
@@ -13,11 +14,14 @@ export const metadata: Metadata = {
   title: "Finance — Reviu",
 };
 
-export default async function FinancePage() {
+export default async function FinancePage(props: PageProps<"/dashboard/finance">) {
   await requireAdmin();
 
+  const searchParams = await props.searchParams;
+  const isFiltered = Boolean(searchParams.type || searchParams.date);
+
   const [transactions, summary] = await Promise.all([
-    financeController.listTransactions(),
+    financeController.listTransactions({ type: searchParams.type, date: searchParams.date }),
     financeController.getSummary(),
   ]);
 
@@ -45,13 +49,19 @@ export default async function FinancePage() {
       <FinanceSummaryCards summary={summary} />
 
       <section className="flex flex-col gap-4">
+        <FinanceFilters />
+
         {transactions.length > 0 ? (
           <TransactionsList transactions={transactions} />
         ) : (
           <div className="rounded-2xl border border-dashed border-line bg-white/40 px-6 py-14 text-center">
-            <p className="font-display text-lg text-ink">No entries yet</p>
+            <p className="font-display text-lg text-ink">
+              {isFiltered ? "No entries match that filter" : "No entries yet"}
+            </p>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
-              Add your first income or expense above and the balance updates instantly.
+              {isFiltered
+                ? "Try another type or date, or clear the filters."
+                : "Add your first income or expense above and the balance updates instantly."}
             </p>
           </div>
         )}
